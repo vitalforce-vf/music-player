@@ -1,0 +1,884 @@
+/* mobile.css - Минималистичный стиль для мобильных устройств */
+/* Применяется через класс .mobile-view на body */
+
+/* ========== ОСНОВНОЙ КОНТЕЙНЕР ========== */
+body.mobile-view .app-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height для мобильных */
+    overflow: hidden;
+}
+
+/* Скрываем ненужные элементы */
+body.mobile-view .app-container {
+    display: none !important;
+}
+
+body.mobile-view .header {
+    display: none !important;
+}
+
+body.mobile-view .sidebar {
+    display: none !important;
+}
+
+body.mobile-view .main-content {
+    display: none !important;
+}
+
+body.mobile-view .player {
+    display: none !important;
+}
+
+body.mobile-view .notifications {
+    display: none !important;
+}
+
+body.mobile-view .visualizer {
+    display: none !important;
+}
+
+body.mobile-view .modal-overlay {
+    display: none !important;
+}
+
+/* ========== МОБИЛЬНЫЙ ИНТЕРФЕЙС ========== */
+body.mobile-view .mobile-player {
+    display: flex !important;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    width: 100vw;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: var(--bg-primary);
+}
+
+/* Верхняя панель с кнопками */
+body.mobile-view .mobile-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    z-index: 100;
+    background: transparent;
+}
+
+body.mobile-view .mobile-header-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    border: none;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+body.mobile-view .mobile-header-btn:active {
+    transform: scale(0.95);
+    background: var(--bg-tertiary);
+}
+
+body.mobile-view .mobile-header-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Центральная область с обложкой */
+body.mobile-view .mobile-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 20px 200px;
+    overflow: hidden;
+}
+
+/* Обложка */
+body.mobile-view .mobile-cover {
+    width: min(70vw, 70vh, 300px);
+    height: min(70vw, 70vh, 300px);
+    border-radius: 50%;
+    background: var(--bg-tertiary);
+    object-fit: cover;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    margin-bottom: 30px;
+    transition: box-shadow 0.3s ease;
+}
+
+body.mobile-view .mobile-cover.playing {
+    animation: mobile-cover-spin 20s linear infinite;
+}
+
+@keyframes mobile-cover-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Информация о треке */
+body.mobile-view .mobile-track-info {
+    text-align: center;
+    width: 100%;
+    max-width: 350px;
+    padding: 0 20px;
+}
+
+body.mobile-view .mobile-track-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.mobile-view .mobile-track-artist {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Нижняя панель с контролами */
+body.mobile-view .mobile-controls {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    background: linear-gradient(transparent, var(--bg-primary) 20%);
+}
+
+/* Прогресс бар */
+body.mobile-view .mobile-progress {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+body.mobile-view .mobile-progress-time {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    min-width: 40px;
+    text-align: center;
+}
+
+body.mobile-view .mobile-progress-time.end {
+    text-align: right;
+}
+
+body.mobile-view .mobile-progress-bar {
+    flex: 1;
+    height: 4px;
+    background: var(--bg-tertiary);
+    border-radius: 2px;
+    cursor: pointer;
+    position: relative;
+}
+
+/* Увеличенная зона касания для прогресс-бара */
+body.mobile-view .mobile-progress-bar::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    right: 0;
+    bottom: -12px;
+}
+
+body.mobile-view .mobile-progress-bar:active {
+    height: 6px;
+}
+
+body.mobile-view .mobile-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: none;
+}
+
+/* Кнопки управления */
+body.mobile-view .mobile-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+body.mobile-view .mobile-btn {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: var(--bg-secondary);
+    border: none;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.15s ease;
+}
+
+body.mobile-view .mobile-btn:active {
+    transform: scale(0.92);
+    background: var(--bg-tertiary);
+}
+
+body.mobile-view .mobile-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+body.mobile-view .mobile-btn.active {
+    color: var(--accent);
+}
+
+/* Главная кнопка Play */
+body.mobile-view .mobile-btn.play-btn {
+    width: 64px;
+    height: 64px;
+    background: var(--accent);
+    color: white;
+}
+
+body.mobile-view .mobile-btn.play-btn:active {
+    background: var(--accent);
+    opacity: 0.9;
+}
+
+body.mobile-view .mobile-btn.play-btn svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Кнопки shuffle и repeat в мобильной панели */
+body.mobile-view .mobile-btn.mobile-shuffle-btn,
+body.mobile-view .mobile-btn.mobile-repeat-btn {
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    opacity: 0.6;
+}
+
+body.mobile-view .mobile-btn.mobile-shuffle-btn:active,
+body.mobile-view .mobile-btn.mobile-repeat-btn:active {
+    opacity: 1;
+    background: var(--bg-tertiary);
+}
+
+body.mobile-view .mobile-btn.mobile-shuffle-btn.active,
+body.mobile-view .mobile-btn.mobile-repeat-btn.active {
+    opacity: 1;
+    color: var(--accent);
+}
+
+body.mobile-view .mobile-btn.mobile-shuffle-btn svg,
+body.mobile-view .mobile-btn.mobile-repeat-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* ========== ВЫПАДАЮЩЕЕ МЕНЮ ========== */
+body.mobile-view .mobile-menu {
+    position: fixed;
+    top: 70px;
+    left: 20px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 8px;
+    min-width: 200px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    display: none;
+    z-index: 200;
+}
+
+body.mobile-view .mobile-menu.active {
+    display: block;
+}
+
+body.mobile-view .mobile-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+body.mobile-view .mobile-menu-item:active {
+    background: var(--bg-tertiary);
+}
+
+body.mobile-view .mobile-menu-item svg {
+    width: 20px;
+    height: 20px;
+    opacity: 0.7;
+}
+
+body.mobile-view .mobile-menu-item span {
+    font-size: 0.95rem;
+}
+
+/* ========== СПИСК ТРЕКОВ (ПО МОДАЛЬНОМУ ОКНУ) ========== */
+body.mobile-view .mobile-tracks-modal,
+body.mobile-view .mobile-playlists-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--bg-primary);
+    z-index: 300;
+    display: none;
+    flex-direction: column;
+}
+
+body.mobile-view .mobile-tracks-modal.active,
+body.mobile-view .mobile-playlists-modal.active {
+    display: flex;
+}
+
+body.mobile-view .mobile-tracks-header {
+    display: flex;
+    align-items: center;
+    padding: 16px 20px;
+    padding-top: max(16px, env(safe-area-inset-top));
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+    gap: 12px;
+}
+
+body.mobile-view .mobile-tracks-header h3 {
+    flex: 1;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+/* Кнопки переключения вида в мобильном модальном окне */
+body.mobile-view .mobile-view-toggle {
+    display: flex;
+    gap: 2px;
+    background: var(--bg-tertiary);
+    border-radius: 8px;
+    padding: 3px;
+}
+
+body.mobile-view .mobile-view-btn {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+}
+
+body.mobile-view .mobile-view-btn:active {
+    transform: scale(0.95);
+}
+
+body.mobile-view .mobile-view-btn.active {
+    background: var(--accent);
+    color: white;
+}
+
+/* Список треков - контейнер */
+body.mobile-view .mobile-tracks-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    min-height: 0; /* Важно для корректной работы flex + overflow */
+}
+
+/* Grid вид - используем wrapper внутри */
+body.mobile-view .mobile-tracks-list.grid-view {
+    padding: 12px;
+    display: block; /* Остаемся block для прокрутки */
+}
+
+/* Внутренний grid контейнер */
+body.mobile-view .mobile-tracks-list.grid-view .mobile-tracks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+/* Карточки треков - фиксированная высота обложки */
+body.mobile-view .mobile-track-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+body.mobile-view .mobile-track-card:active {
+    transform: scale(0.98);
+}
+
+body.mobile-view .mobile-track-card.active {
+    box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* Обложка карточки */
+body.mobile-view .mobile-track-card-cover {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1; /* Квадратная обложка */
+    overflow: hidden;
+    background: var(--bg-tertiary);
+    flex-shrink: 0; /* Не сжимать */
+}
+
+body.mobile-view .mobile-track-card-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+body.mobile-view .mobile-track-card-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+body.mobile-view .mobile-track-card:active .mobile-track-card-overlay {
+    opacity: 1;
+}
+
+body.mobile-view .mobile-track-card-play {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.mobile-view .mobile-track-card-play svg {
+    width: 22px;
+    height: 22px;
+}
+
+body.mobile-view .mobile-track-card-duration {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    padding: 3px 6px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 4px;
+    font-size: 0.7rem;
+    color: white;
+}
+
+body.mobile-view .mobile-track-card-info {
+    padding: 10px;
+}
+
+body.mobile-view .mobile-track-card-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+}
+
+body.mobile-view .mobile-track-card-artist {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.mobile-view .mobile-track-card.active .mobile-track-card-title {
+    color: var(--accent);
+}
+
+/* Список треков - вид списком */
+body.mobile-view .mobile-track-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+body.mobile-view .mobile-track-item:active {
+    background: var(--bg-secondary);
+}
+
+body.mobile-view .mobile-track-item.active {
+    background: var(--bg-tertiary);
+}
+
+body.mobile-view .mobile-track-item img {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: var(--bg-tertiary);
+}
+
+body.mobile-view .mobile-track-item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+body.mobile-view .mobile-track-item-title {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.mobile-view .mobile-track-item-artist {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ========== ПАГИНАЦИЯ ========== */
+body.mobile-view .mobile-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 16px 10px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+}
+
+body.mobile-view .mobile-pagination-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s ease, transform 0.1s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body.mobile-view .mobile-pagination-btn:active {
+    transform: scale(0.95);
+    background: var(--bg-tertiary);
+}
+
+body.mobile-view .mobile-pagination-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+body.mobile-view .mobile-pagination-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+body.mobile-view .mobile-pagination-dots {
+    color: var(--text-muted);
+    padding: 0 4px;
+}
+
+body.mobile-view .mobile-pagination-info {
+    text-align: center;
+    padding: 16px;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Для grid вида пагинация на всю ширину */
+body.mobile-view .mobile-tracks-list.grid-view .mobile-pagination {
+    grid-column: 1 / -1;
+}
+
+/* ========== СПИСОК ПЛЕЙЛИСТОВ ========== */
+body.mobile-view .mobile-playlists-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+body.mobile-view .mobile-playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+body.mobile-view .mobile-playlist-item:active {
+    background: var(--bg-secondary);
+}
+
+body.mobile-view .mobile-playlist-cover {
+    width: 48px;
+    height: 48px;
+    border-radius: 6px;
+    background: var(--bg-tertiary);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+body.mobile-view .mobile-playlist-info {
+    flex: 1;
+    min-width: 0;
+}
+
+body.mobile-view .mobile-playlist-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+body.mobile-view .mobile-playlist-count {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+body.mobile-view .mobile-playlist-item.system {
+    background: var(--bg-tertiary);
+}
+
+body.mobile-view .mobile-playlist-item.system .mobile-playlist-name {
+    color: var(--accent);
+}
+
+/* ========== ГОРИЗОНТАЛЬНАЯ ОРИЕНТАЦИЯ (телефон в landscape) ==========
+   По mockup: стадия — обложка-диск слева + текст справа (left-aligned);
+   низ — полноширинный прогресс и центральный ряд из 5 кнопок
+   (shuffle | prev | play-большая | next | repeat). Портретная вёрстка
+   НЕ затрагивается — всё внутри @media landscape. v7.97.4. */
+@media screen and (orientation: landscape) and (max-height: 500px) {
+
+    /* Стадия: обложка слева, инфо справа, по центру по вертикали. */
+    body.mobile-view .mobile-content {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(16px, 4vw, 40px);
+        padding: 56px clamp(16px, 5vw, 48px) 120px;
+    }
+
+    /* Обложка-диск: круглая (~44% высоты экрана), без нижнего отступа. */
+    body.mobile-view .mobile-cover {
+        width: min(44vh, 42vw, 210px);
+        height: min(44vh, 42vw, 210px);
+        margin-bottom: 0;
+        flex-shrink: 0;
+    }
+
+    /* Текст: слева-выровнен, в правой половине, по центру по вертикали. */
+    body.mobile-view .mobile-track-info {
+        text-align: left;
+        max-width: 46vw;
+        padding: 0;
+        flex: 1 1 auto;
+    }
+    body.mobile-view .mobile-track-title {
+        font-size: clamp(1.05rem, 3vh, 1.5rem);
+    }
+    body.mobile-view .mobile-track-artist {
+        font-size: clamp(0.8rem, 2.2vh, 1.05rem);
+    }
+
+    /* Контролы: полноширинный прогресс + центральный ряд кнопок. */
+    body.mobile-view .mobile-controls {
+        padding: 8px clamp(16px, 5vw, 40px) max(10px, env(safe-area-inset-bottom));
+    }
+    body.mobile-view .mobile-progress {
+        margin-bottom: 8px;
+        padding: 0;
+    }
+    body.mobile-view .mobile-progress-bar {
+        height: 5px;
+    }
+    body.mobile-view .mobile-progress-bar:active {
+        height: 7px;
+    }
+
+    /* Ряд кнопок: shuffle | prev | play(большая, accent) | next | repeat. */
+    body.mobile-view .mobile-buttons {
+        gap: clamp(10px, 2.6vw, 22px);
+    }
+    body.mobile-view .mobile-btn {
+        width: min(13vh, 50px);
+        height: min(13vh, 50px);
+    }
+    body.mobile-view .mobile-btn svg {
+        width: min(6vh, 24px);
+        height: min(6vh, 24px);
+    }
+    body.mobile-view .mobile-btn.play-btn {
+        width: min(19vh, 76px);
+        height: min(19vh, 76px);
+    }
+    body.mobile-view .mobile-btn.play-btn svg {
+        width: min(8vh, 30px);
+        height: min(8vh, 30px);
+    }
+    body.mobile-view .mobile-btn.mobile-shuffle-btn,
+    body.mobile-view .mobile-btn.mobile-repeat-btn {
+        width: min(9vh, 36px);
+        height: min(9vh, 36px);
+    }
+}
+
+/* ========== МАЛЕНЬКИЕ ЭКРАНЫ ========== */
+@media screen and (max-width: 360px) {
+    body.mobile-view .mobile-cover {
+        width: min(65vw, 200px);
+        height: min(65vw, 200px);
+    }
+    
+    body.mobile-view .mobile-track-title {
+        font-size: 1.1rem;
+    }
+    
+    body.mobile-view .mobile-track-artist {
+        font-size: 0.9rem;
+    }
+    
+    body.mobile-view .mobile-btn {
+        width: 44px;
+        height: 44px;
+    }
+    
+    body.mobile-view .mobile-btn.play-btn {
+        width: 56px;
+        height: 56px;
+    }
+    
+    body.mobile-view .mobile-buttons {
+        gap: 12px;
+    }
+}
+
+/* ========== TOUCH ОПТИМИЗАЦИЯ ========== */
+body.mobile-view .mobile-btn,
+body.mobile-view .mobile-header-btn,
+body.mobile-view .mobile-menu-item,
+body.mobile-view .mobile-track-item,
+body.mobile-view .mobile-progress-bar {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+}
+
+/* Улучшенный отклик кнопок */
+body.mobile-view .mobile-btn:active,
+body.mobile-view .mobile-header-btn:active,
+body.mobile-view .mobile-menu-item:active,
+body.mobile-view .mobile-track-item:active {
+    transform: scale(0.95);
+    opacity: 0.9;
+}
+
+/* Предотвращение выделения текста */
+body.mobile-view .mobile-track-title,
+body.mobile-view .mobile-track-artist,
+body.mobile-view .mobile-track-item-title,
+body.mobile-view .mobile-track-item-artist {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* Playing indicator для мобильных карточек */
+body.mobile-view .mobile-track-card .track-card-playing-indicator {
+    position: absolute;
+    bottom: 6px;
+    left: 6px;
+    display: flex;
+    align-items: flex-end;
+    gap: 2px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    height: 24px;
+    padding: 3px 5px;
+    background: rgba(0, 0, 0, 0.7);
+    border-radius: 3px;
+    backdrop-filter: blur(4px);
+}
+
+body.mobile-view .mobile-track-card.active .track-card-playing-indicator {
+    opacity: 1;
+}
+
+body.mobile-view .mobile-track-card .track-card-playing-indicator .wave-bar {
+    width: 2px;
+    background: var(--accent);
+    border-radius: 1px;
+    animation: wave-mobile 1.2s ease-in-out infinite;
+    box-shadow: 0 0 3px var(--accent);
+}
+
+body.mobile-view .mobile-track-card.active.playing .track-card-playing-indicator .wave-bar {
+    animation-play-state: running;
+}
+
+body.mobile-view .mobile-track-card:not(.playing) .track-card-playing-indicator .wave-bar {
+    animation-play-state: paused;
+    height: 5px !important;
+}
+
+@keyframes wave-mobile {
+    0%, 100% { height: 4px; }
+    50% { height: 16px; }
+}

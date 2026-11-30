@@ -1,0 +1,18 @@
+# Music Player — защита директории API
+# Блокирует прямой доступ к debug / test / temp скриптам, которые никогда
+# не должны быть доступны по HTTP, даже если случайно задеплоены.
+
+Options -Indexes
+
+# Запретить всё, matching *_debug.php, *.test.php, *.tmp.php, *.bak
+<FilesMatch "_(debug|test)\.php$|\.test\.php$|\.tmp\.php$|\.bak$">
+    Require all denied
+</FilesMatch>
+
+# Apache 2.2 fallback (legacy)
+<IfModule !mod_authz_core.c>
+    <FilesMatch "_(debug|test)\.php$|\.test\.php$|\.tmp\.php$|\.bak$">
+        Order allow,deny
+        Deny from all
+    </FilesMatch>
+</IfModule>

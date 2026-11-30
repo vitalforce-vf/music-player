@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <radialGradient id="vinyl" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#1a1a1a"/>
+      <stop offset="40%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#000"/>
+    </radialGradient>
+    <radialGradient id="label" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e94560"/>
+      <stop offset="80%" stop-color="#c81e3a"/>
+      <stop offset="100%" stop-color="#9a182d"/>
+    </radialGradient>
+  </defs>
+  <!-- Vinyl disc -->
+  <circle cx="150" cy="150" r="150" fill="url(#vinyl)"/>
+  <!-- Grooves -->
+  <circle cx="150" cy="150" r="140" fill="none" stroke="#222" stroke-width="0.5"/>
+  <circle cx="150" cy="150" r="125" fill="none" stroke="#1f1f1f" stroke-width="0.5"/>
+  <circle cx="150" cy="150" r="110" fill="none" stroke="#222" stroke-width="0.5"/>
+  <circle cx="150" cy="150" r="95" fill="none" stroke="#1f1f1f" stroke-width="0.5"/>
+  <circle cx="150" cy="150" r="80" fill="none" stroke="#222" stroke-width="0.5"/>
+  <circle cx="150" cy="150" r="65" fill="none" stroke="#1f1f1f" stroke-width="0.5"/>
+  <!-- Center label -->
+  <circle cx="150" cy="150" r="50" fill="url(#label)"/>
+  <!-- Note icon on label -->
+  <path d="M165 130 L165 165 Q165 175 155 175 Q145 175 145 165 Q145 155 155 155 Q160 155 165 158 L165 135 L155 138 L155 170" fill="white" opacity="0.9"/>
+  <!-- Center hole -->
+  <circle cx="150" cy="150" r="6" fill="#000"/>
+  <circle cx="150" cy="150" r="3" fill="#1a1a1a"/>
+  <!-- Highlight reflection -->
+  <path d="M150 0 A150 150 0 0 1 300 150 L 280 150 A130 130 0 0 0 150 20 Z" fill="white" opacity="0.05"/>
+</svg>

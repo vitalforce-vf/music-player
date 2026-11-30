@@ -1,0 +1,70 @@
+MIT License
+
+Copyright (c) 2026 Artem Bushnev (VitalForce) / Артем Бушнев (VitalForce)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+────────────────────────────────────────────────────────────────────────────
+Лицензия MIT (русский перевод) / MIT License (Russian translation)
+────────────────────────────────────────────────────────────────────────────
+
+Copyright (c) 2026 Артем Бушнев (VitalForce) / Artem Bushnev (VitalForce)
+
+Данная лицензия разрешает любому лицу, получившему копию данного программного
+обеспечения и сопутствующей документации (далее — «Программное обеспечение»),
+безвозмездно использовать, копировать, изменять, объединять, публиковать,
+распространять, сублицензировать и/или продавать копии Программного
+обеспечения, а также предоставлять лицам, которым Программное обеспечение
+передаётся, право делать это при соблюдении следующих условий:
+
+Вышеуказанное уведомление об авторском праве и данное разрешение должны быть
+включены во все копии или существенные части Программного обеспечения.
+
+ПРОГРАММНОЕ ОБЕСПЕЧЕНИЕ ПРЕДОСТАВЛЯЕТСЯ «КАК ЕСТЬ», БЕЗ КАКИХ-ЛИБО ГАРАНТИЙ,
+ЯВНО ВЫРАЖЕННЫХ ИЛИ ПОДРАЗУМЕВАЕМЫХ, ВКЛЮЧАЯ, НО НЕ ОГРАНИЧИВАЯСЬ, ГАРАНТИИ
+ТОВАРНОЙ ПРИГОДНОСТИ, СООТВЕТСТВИЯ КОНКРЕТНОЙ ЦЕЛИ И НЕНАРУШЕНИЯ ПРАВ. НИ ПРИ
+КАКИХ ОБСТОЯТЕЛЬСТВАХ АВТОРЫ ИЛИ ПРАВООБЛАДАТЕЛИ НЕ НЕСУТ ОТВЕТСТВЕННОСТИ ПО
+ИСКАМ О ВОЗМЕЩЕНИИ УЩЕРБА ИЛИ ИНОГО ТРЕБОВАНИЯ, ВОЗНИКШЕГО ИЗ ИЛИ В СВЯЗИ С
+ПРОГРАММНЫМ ОБЕСПЕЧЕНИЕМ, ИСПОЛЬЗОВАНИЕМ ИЛИ ИНЫМИ ДЕЙСТВИЯМИ С НИМ.
+
+Примечание: данный перевод предоставляется исключительно в информационных
+целях. Юридическую силу имеет оригинальный текст лицензии MIT на английском
+языке (см. выше). / Note: this translation is provided for informational
+purposes only. The authoritative text is the English MIT license above.
+
+────────────────────────────────────────────────────────────────────────────
+Third-party components / Сторонние компоненты
+────────────────────────────────────────────────────────────────────────────
+
+Bundled (included in this project) / Входит в состав проекта:
+
+  Three.js — WebGL 3D library, version r186 (0.186.0)
+    Files:   assets/js/vendor/three.core.js
+             assets/js/vendor/three.module.js
+    License: MIT — Copyright © 2010-2026 Three.js Authors
+    Full license text: assets/js/vendor/LICENSE.threejs.txt
+    The original @license header is preserved at the top of each file.
+
+Not bundled (external tools/services the project can call at runtime;
+they retain their respective licenses and are not redistributed here) /
+Не входит (внешние утилиты/сервисы, вызываемые в рантайме; сохраняют свои
+лицензии и не распространяются в данном проекте):
+
+  FFmpeg / FFprobe — multimedia framework (L/GPL, https://ffmpeg.org/)
+  MPD — Music Player Daemon (GPLv2+, https://www.musicpd.org/)

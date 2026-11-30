@@ -1,0 +1,35 @@
+{
+    "name": "music-player/mp",
+    "description": "Music Player v4 — PHP-бэкенд. Тестовый набор (P2-3): unit-тесты для чистых функций, crypto, экранирования MPD, CSRF, auth-хелперов.",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Артем Бушнев (VitalForce)",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.0",
+        "ext-pdo": "*",
+        "ext-mbstring": "*",
+        "ext-openssl": "*",
+        "ext-sockets": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MusicPlayer\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:coverage": "phpunit --coverage-html coverage"
+    },
+    "config": {
+        "bin-dir": "vendor/bin",
+        "sort-packages": true
+    }
+}

@@ -1,0 +1,45 @@
+# Music Player v4 — конфиг Apache и защита директорий
+
+Options -Indexes
+AllowOverride All
+
+# Запрет прямого доступа к чувствительным директориям
+RedirectMatch 403 ^/(config|data|includes|sql)(/|$)
+
+# Разрешить uploads/covers/ только через api/cover.php — блокировать прямой доступ
+RedirectMatch 403 ^/uploads/(?!covers/).*
+
+# Кэширование статики
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css                "access plus 7 days"
+    ExpiresByType application/javascript  "access plus 7 days"
+    ExpiresByType image/png               "access plus 30 days"
+    ExpiresByType image/jpeg              "access plus 30 days"
+    ExpiresByType image/webp              "access plus 30 days"
+</IfModule>
+
+# Принудительный UTF-8 для HTML
+AddDefaultCharset UTF-8
+
+# Заголовки безопасности
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "same-origin"
+
+    # Content-Security-Policy (P2-6):
+    # - script-src 'self'  → блокирует все inline <script> — основной XSS-вектор
+    #   (в т.ч. инъекцию JS через текст песни — см. P0-4). Inline-скрипты в
+    #   index.php / admin.php вынесены во внешние файлы.
+    # - style-src 'self' 'unsafe-inline'  → переходная мера: в index.php ещё
+    #   много атрибутов style="..."; мигрировать их в CSS-классы и убрать
+    #   'unsafe-inline' в follow-up.
+    # - img-src 'self' data:  → SVG-фавикон + inline-плейсхолдеры обложек.
+    # - media-src 'self'      → аудио-потоки через api/stream.php.
+    # - connect-src 'self'    → все API-вызовы same-origin.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+</IfModule>
+
+# Красивая 404
+ErrorDocument 404 /index.php

@@ -1,0 +1,17 @@
+{
+  "name": "music-player-frontend",
+  "version": "7.97.12",
+  "description": "Фронтенд Music Player v4 — сборочный пайплайн Vite (P1-7). Бандлит и минифицирует legacy-IIFE модули; каркас разбиения player.js на ES-модули.",
+  "license": "MIT",
+  "author": "Артем Бушнев (VitalForce)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0"
+  }
+}
