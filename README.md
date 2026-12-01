@@ -2,6 +2,8 @@
 
 **Version / Версия:** 7.97.12 (2026-11-27) · **License / Лицензия:** MIT · **Author / Автор:** Artem Bushnev (VitalForce) / Артем Бушнев (VitalForce)
 
+![Music Player](docs/screenshot-main.png)
+
 🌐 [Русский](#русский) · [English](#english)
 
 > PHP 8.0+ · MariaDB 10.5+ / MySQL 8.0+ · FFmpeg/FFprobe · vanilla JS · HTML5 Audio / Web Audio API
